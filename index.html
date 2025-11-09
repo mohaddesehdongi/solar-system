@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive 3D Solar System</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.137.0/build/three.module.js",
+            "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+            "three/examples/jsm/postprocessing/EffectComposer.js": "https://cdn.jsdelivr.net/npm/three@0.137.0/examples/jsm/postprocessing/EffectComposer.js",
+            "three/examples/jsm/postprocessing/RenderPass.js": "https://cdn.jsdelivr.net/npm/three@0.137.0/examples/jsm/postprocessing/RenderPass.js",
+            "three/examples/jsm/postprocessing/UnrealBloomPass.js": "https://cdn.jsdelivr.net/npm/three@0.137.0/examples/jsm/postprocessing/UnrealBloomPass.js"
+          }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="ui">
+        <div>
+            <label for="timeSlider">Orbital Speed:</label>
+            <input type="range" id="timeSlider" min="0" max="5" step="0.1" value="1">
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" id="toggleOrbits" checked> Show Orbits
+            </label>
+        </div>
+
+        <div id="planetInfo">Click a planet!</div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
