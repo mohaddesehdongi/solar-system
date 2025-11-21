@@ -19,7 +19,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap; 
-// ✅ Set background to black (optional, but ensures cleaner canvas edges)
+// Set background to black 
 renderer.setClearColor(0x000000); 
 document.body.appendChild(renderer.domElement);
 
@@ -31,17 +31,17 @@ controls.dampingFactor = 0.05;
 // Texture Loader
 const textureLoader = new THREE.TextureLoader();
 
-// Background Starfield
+
 scene.background = textureLoader.load("assets/stars.jpg");
 
-// Post-processing setup (Bloom Effect)
+
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 
-// Adjusted bloom strength for a more dramatic, professional look
+
 const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    1.2, // Increased Strength for brighter glow
+    1.2, 
     0.0, 
     0.7  
 );
@@ -61,7 +61,7 @@ scene.add(sunLight);
 const ambientLight = new THREE.AmbientLight(0x555555);
 scene.add(ambientLight);
 
-// Planet data (no change)
+// Planet data 
 const planetsData = [
   { name: "Mercury", size: 0.5, distance: 5, speed: 0.04, texture: "assets/textures/mercury.jpg" },
   { name: "Venus", size: 0.7, distance: 7, speed: 0.03, texture: "assets/textures/venus.jpg" },
@@ -75,12 +75,12 @@ const planetsData = [
 
 // Sun
 const sunGeometry = new THREE.SphereGeometry(3, 32, 32);
-//  Use a highly emissive color in the material for a better bloom effect
+
 const sunMaterial = new THREE.MeshBasicMaterial({ 
     map: textureLoader.load("assets/textures/sun.jpg"), 
-    color: 0xff8800, // A strong orange-yellow color
-    emissive: 0xff9900, // The color that is 'glowing'
-    emissiveIntensity: 1.5 // How intense the glow is
+    color: 0xff8800, 
+    emissive: 0xff9900, 
+    emissiveIntensity: 1.5 
 });
 const sun = new THREE.Mesh(sunGeometry, sunMaterial);
 scene.add(sun);
